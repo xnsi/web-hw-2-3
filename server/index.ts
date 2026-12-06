@@ -5,7 +5,7 @@ import { route } from './routes.ts'
 const server = createServer((req, res) => {
   void (async () => {
     try {
-      const url = new URL(req.url ?? '/', 'http://127.0.0.1:3001')
+      const url = new URL(req.url ?? '/', 'http://127.0.0.1:5200')
       try { decodeURIComponent(url.pathname) }
       catch { throw new HttpError(400, 'BAD_URL', 'Некорректный URL.') }
       if (req.method === 'GET' && url.pathname === '/api/health') {
@@ -26,8 +26,8 @@ const server = createServer((req, res) => {
 })
 server.requestTimeout = 15_000
 server.on('error', error => { console.error('API не запущен:', error.message); process.exitCode = 1 })
-server.listen(3001, '127.0.0.1', () => {
-  console.log('API: http://127.0.0.1:3001 · файловое хранилище')
+server.listen(5200, '0.0.0.0', () => {
+  console.log('API: http://127.0.0.1:5200 · файловое хранилище')
   console.log('После изменения server/ или shared/ перезапустите API.')
 })
 
