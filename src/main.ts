@@ -90,6 +90,8 @@ async function submitIssue() {
     if (current.loans.length === 1) note.textContent = ''
     form.reset()
     show('Выдача сохранена.')
+  } catch (error) {
+    show(error instanceof Error ? error.message : 'Не удалось сохранить выдачу.', true)
   } finally { setBusy(false) }
 }
 async function submitReturn(id: string) {
@@ -101,6 +103,8 @@ async function submitReturn(id: string) {
     const returned = await takeBack(id)
     current.loans = current.loans.map(loan => loan.id === returned.id ? returned : loan)
     show('Возврат сохранён.')
+  } catch (error) {
+    show(error instanceof Error ? error.message : 'Не удалось сохранить возврат.', true)
   } finally { setBusy(false) }
 }
 void load()
